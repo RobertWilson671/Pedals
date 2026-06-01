@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOP-1 — Pedal Board</title>
+<link rel="stylesheet" href="../../shared/css/pedal-base.css">
+<link rel="stylesheet" href="./loop1.css">
+</head>
+<body>
+
+<a class="btn-home" id="btnHome" href="../../index.html">&#8592; BOARD</a>
+
+<div class="app">
+
+  <!-- ── Pedal ───────────────────────────────────────────────────────────── -->
+  <div class="pedal">
+    <div class="screw"></div><div class="screw"></div>
+    <div class="screw"></div><div class="screw"></div>
+
+    <!-- Header -->
+    <div class="hdr">
+      <div class="brand">LOOP-1</div>
+      <div class="hdr-leds">
+        <div class="hdr-ind"><div class="led r" id="ledRec"></div>REC</div>
+        <div class="hdr-ind"><div class="led o" id="ledOvd"></div>OVR</div>
+        <div class="hdr-ind"><div class="led g" id="ledPlay"></div>PLAY</div>
+      </div>
+      <div class="pwr"></div>
+    </div>
+
+    <!-- Knobs -->
+    <div class="knobs">
+      <div class="kw">
+        <div class="kring"><div class="knob" id="kBpm"></div></div>
+        <input class="kinput" id="vBpm" type="number" value="120" min="40" max="240" title="BPM (40–240)">
+        <div class="klbl">BPM</div>
+      </div>
+      <div class="kw">
+        <div class="kring"><div class="knob" id="kSig"></div></div>
+        <input class="kinput" id="vSig" type="text" value="4/4" title="2/4  3/4  4/4  5/4  6/8" style="width:46px">
+        <div class="klbl">TIME SIG</div>
+      </div>
+      <div class="kw">
+        <div class="kring"><div class="knob" id="kIn"></div></div>
+        <input class="kinput" id="vIn" type="number" value="80" min="0" max="100" title="Input volume (0–100)">
+        <div class="klbl">INPUT</div>
+      </div>
+      <div class="kw">
+        <div class="kring"><div class="knob" id="kLoop"></div></div>
+        <input class="kinput" id="vLoop" type="number" value="80" min="0" max="100" title="Loop volume (0–100)">
+        <div class="klbl">LOOP VOL</div>
+      </div>
+    </div>
+
+    <!-- LCD -->
+    <div class="lcd" id="lcd">LOOP-1  READY</div>
+
+    <!-- Beat LEDs + Bars -->
+    <div class="ctrl-row">
+      <div>
+        <div class="sec-lbl">BEAT</div>
+        <div class="beat-leds" id="beatLeds"></div>
+      </div>
+      <div>
+        <div class="sec-lbl">BARS</div>
+        <div class="bars-sel">
+          <button class="bb" data-b="0">FREE</button>
+          <button class="bb" data-b="1">1</button>
+          <button class="bb act" data-b="4">4</button>
+          <button class="bb" data-b="8">8</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stomps -->
+    <div class="stomps">
+      <div class="sw">
+        <div class="sind" id="indRec"></div>
+        <button class="stomp srec" id="btnRec">&#x25CF;</button>
+        <span class="slbl" id="lblRec">RECORD</span>
+      </div>
+      <div class="sw">
+        <div class="sind" id="indPlay"></div>
+        <button class="stomp splay" id="btnPlay" disabled>&#x25B6;</button>
+        <span class="slbl" id="lblPlay">PLAY</span>
+      </div>
+      <div class="sw">
+        <div class="sind"></div>
+        <button class="stomp sclr" id="btnClear" disabled>&#x2715;</button>
+        <span class="slbl">CLEAR</span>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="bot">
+      <label class="mon-tog">
+        <input type="checkbox" id="monCk">
+        MONITOR (headphones only)
+      </label>
+      <button class="exp-btn" id="btnExp" disabled>&#x2B07; EXPORT .WAV</button>
+    </div>
+  </div>
+
+  <!-- ── Loop list ────────────────────────────────────────────────────────── -->
+  <div class="loop-panel">
+    <div class="lp-hdr">LOOPS</div>
+    <div class="lp-empty" id="lpEmpty">NO LOOPS YET<br><br>RECORD A LOOP<br>TO SEE IT HERE</div>
+    <div class="lp-list" id="lpList"></div>
+  </div>
+
+</div><!-- /.app -->
+
+<div class="warn" id="warn">&#x26A0; MICROPHONE ACCESS DENIED</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

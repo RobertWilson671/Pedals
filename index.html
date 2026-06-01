@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedal Board</title>
+<link rel="stylesheet" href="./shared/css/pedal-base.css">
+<style>
+  body { align-items: flex-start; padding-top: 60px; }
+
+  .board-wrap { width: 100%; max-width: 700px; }
+
+  .board-hdr {
+    text-align: center; margin-bottom: 40px;
+  }
+  .board-hdr h1 {
+    font-size: 28px; letter-spacing: 12px; color: #aaa;
+    text-shadow: 0 0 20px rgba(180,180,180,0.15);
+    margin-bottom: 6px;
+  }
+  .board-hdr p {
+    font-size: 10px; letter-spacing: 3px; color: #3a3a3a;
+  }
+
+  /* Pedalboard surface */
+  .board {
+    background: linear-gradient(180deg, #1a1208 0%, #100c04 100%);
+    border-radius: 12px;
+    padding: 32px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.9),
+      0 0 0 2px #2a2010,
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    /* wood grain */
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.06) 8px, rgba(0,0,0,0.06) 9px),
+      linear-gradient(180deg, #1a1208 0%, #100c04 100%);
+  }
+
+  /* Individual pedal card */
+  .pedal-card {
+    width: 130px;
+    background: linear-gradient(160deg, #3c3c3c 0%, #242424 50%, #2e2e2e 100%);
+    border-radius: 14px;
+    padding: 22px 14px 18px;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid #3a3a3a;
+    cursor: pointer;
+    transition: border-color .15s, transform .1s, box-shadow .15s;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.7), 0 0 0 1px #2a2a2a;
+  }
+  .pedal-card:hover {
+    border-color: #666; transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.8), 0 0 0 1px #555;
+  }
+  /* corner screw dots */
+  .pedal-card::before, .pedal-card::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #777, #333);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .pedal-card::before { top: 8px; left: 8px; }
+  .pedal-card::after  { top: 8px; right: 8px; }
+
+  .pc-stomp {
+    width: 52px; height: 52px; border-radius: 50%;
+    margin: 0 auto 12px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.6), 0 6px 10px rgba(0,0,0,0.6);
+  }
+  .pc-stomp.red  { background: radial-gradient(circle at 38% 32%, #cc2222, #881111, #500000); }
+  .pc-stomp.grey { background: radial-gradient(circle at 38% 32%, #555, #333, #1a1a1a); border: 2px dashed #2a2a2a; box-shadow: none; }
+
+  .pc-name { font-size: 12px; letter-spacing: 3px; color: #ccc; margin-bottom: 5px; }
+  .pc-desc { font-size: 9px; letter-spacing: 1.5px; color: #555; }
+
+  .pedal-card.placeholder { border-style: dashed; border-color: #252525; cursor: default; }
+  .pedal-card.placeholder:hover { border-color: #252525; transform: none; box-shadow: 0 8px 24px rgba(0,0,0,0.7); }
+  .pedal-card.placeholder .pc-name { color: #333; }
+  .pedal-card.placeholder .pc-desc { color: #2a2a2a; }
+</style>
+</head>
+<body>
+<div class="board-wrap">
+  <div class="board-hdr">
+    <h1>PEDAL BOARD</h1>
+    <p>SELECT A PEDAL TO BEGIN</p>
+  </div>
+
+  <div class="board">
+
+    <!-- ── LOOP-1 ─────────────────────────────────────────────────────────── -->
+    <a class="pedal-card" href="./pedals/loop-1/index.html">
+      <div class="pc-stomp red"></div>
+      <div class="pc-name">LOOP-1</div>
+      <div class="pc-desc">Loop Pedal</div>
+    </a>
+
+    <!-- ── Placeholder — add new pedals below this comment ───────────────── -->
+    <div class="pedal-card placeholder">
+      <div class="pc-stomp grey"></div>
+      <div class="pc-name">+ ADD</div>
+      <div class="pc-desc">New effect</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
